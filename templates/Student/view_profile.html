@@ -1,0 +1,2797 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{##}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">View Profile</h2>#}
+{##}
+{##}
+{#       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>#}
+{##}
+{#                        {% if messages %}#}
+{#          {% for message in messages %}#}
+{#            <div class="alert alert-warning alert-dismissible fade show" role="alert">#}
+{#              {{ message }}#}
+{#              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
+{#            </div>#}
+{#          {% endfor %}#}
+{#        {% endif %}#}
+{#    <form>#}
+{##}
+{#        <div class="row mb-3">#}
+{#        <label for="photo" class="col-sm-4 ">Photo</label>#}
+{#        <div class="col-sm-8">#}
+{#            <img src="{{ data.photo }}" style="border-radius: 50%" width="100">#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Registration No</label>#}
+{#        <div class="col-sm-8">#}
+{#            {{ data.registerationnumber }}#}
+{#        </div>#}
+{#      </div>#}
+{#        <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Full  Name</label>#}
+{#        <div class="col-sm-8">#}
+{#            {{ data.name }}#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#       <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Gender</label>#}
+{#        <div class="col-sm-8">#}
+{#            {{ data.gender }}#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="dob" class="col-sm-4 ">Date of Birth</label>#}
+{#        <div class="col-sm-8">#}
+{#            {{ data.Dob }}#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="email" class="col-sm-4 ">Email address</label>#}
+{#        <div class="col-sm-8">#}
+{#            {{ data.email }}#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">Phone Number</label>#}
+{#        <div class="col-sm-8">#}
+{#            {{ data.phnum }}#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="state" class="col-sm-4 ">Course</label>#}
+{#        <div class="col-sm-8">#}
+{#            {{ data.course }}#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <a href="/myapp/edit_profile_get/" class="btn btn-primary">Edit Profile</a>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#{% endblock  %}#}
+{#{% endblock %}#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container mt-5">#}
+{#    <div class="row justify-content-center">#}
+{#        <div class="col-xl-7 col-lg-8 col-md-10">#}
+{##}
+{#            <h2 class="mb-4 text-center fw-bold">My Profile</h2>#}
+{##}
+{#            {% if messages %}#}
+{#                {% for message in messages %}#}
+{#                    <div class="alert alert-{{ message.tags|default:'warning' }} alert-dismissible fade show" role="alert">#}
+{#                        {{ message }}#}
+{#                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
+{#                    </div>#}
+{#                {% endfor %}#}
+{#            {% endif %}#}
+{##}
+{#            <div class="card shadow border-0 rounded-4 overflow-hidden">#}
+{#                <div class="card-body p-4 p-md-5">#}
+{##}
+{#                    <!-- Profile Photo -->#}
+{#                    <div class="text-center mb-5">#}
+{#                        {% if data.photo %}#}
+{#                            <img src="{{ data.photo }}"#}
+{#                                 alt="Profile Photo"#}
+{#                                 class="rounded-circle img-thumbnail shadow"#}
+{#                                 style="width: 150px; height: 150px; object-fit: cover; border: 5px solid #ffffff;">#}
+{#                        {% else %}#}
+{#                            <img src="https://via.placeholder.com/150?text=No+Photo"#}
+{#                                 alt="No photo available"#}
+{#                                 class="rounded-circle img-thumbnail shadow"#}
+{#                                 style="width: 150px; height: 150px; object-fit: cover; border: 5px solid #ffffff;">#}
+{#                        {% endif %}#}
+{#                    </div>#}
+{##}
+{#                    <!-- Profile Information -->#}
+{#                    <div class="row g-4 align-items-center">#}
+{##}
+{#                        <div class="col-sm-4 text-sm-end fw-semibold text-muted">Registration No</div>#}
+{#                        <div class="col-sm-8 fs-5">#}
+{#                            {{ data.registerationnumber|default:"—" }}#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-sm-4 text-sm-end fw-semibold text-muted">Full Name</div>#}
+{#                        <div class="col-sm-8 fs-5">#}
+{#                            {{ data.name|default:"—" }}#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-sm-4 text-sm-end fw-semibold text-muted">Gender</div>#}
+{#                        <div class="col-sm-8 fs-5">#}
+{#                            {{ data.gender|default:"—" }}#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-sm-4 text-sm-end fw-semibold text-muted">Date of Birth</div>#}
+{#                        <div class="col-sm-8 fs-5">#}
+{#                            {{ data.Dob }}#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-sm-4 text-sm-end fw-semibold text-muted">Email Address</div>#}
+{#                        <div class="col-sm-8 fs-5">#}
+{#                            {{ data.email|default:"—" }}#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-sm-4 text-sm-end fw-semibold text-muted">Phone Number</div>#}
+{#                        <div class="col-sm-8 fs-5">#}
+{#                            {{ data.phnum|default:"—" }}#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-sm-4 text-sm-end fw-semibold text-muted">Course</div>#}
+{#                        <div class="col-sm-8 fs-5">#}
+{#                            {{ data.course|default:"—" }}#}
+{#                        </div>#}
+{##}
+{#                    </div>#}
+{##}
+{#                    <!-- Edit Button -->#}
+{#                    <div class="text-center mt-5 pt-4">#}
+{#                        <a href="/myapp/edit_profile_get/"#}
+{#                           class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm">#}
+{#                            <i class="bi bi-pencil-square me-2"></i> Edit Profile#}
+{#                        </a>#}
+{#                    </div>#}
+{##}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{##}
+{##}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container py-5">#}
+{#  <div class="row justify-content-center">#}
+{#    <div class="col-lg-7">#}
+{##}
+{#      <div class="text-center mb-5">#}
+{#        <h2 class="fw-bold display-5 mb-1">My Profile</h2>#}
+{#        <p class="text-muted">Student Information</p>#}
+{#      </div>#}
+{##}
+{#      {% if messages %}#}
+{#        <div class="mb-4">#}
+{#          {% for message in messages %}#}
+{#            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">#}
+{#              {{ message }}#}
+{#              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>#}
+{#            </div>#}
+{#          {% endfor %}#}
+{#        </div>#}
+{#      {% endif %}#}
+{##}
+{#      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">#}
+{#        <div class="card-header bg-gradient-primary text-white py-4 text-center">#}
+{#          <h4 class="mb-0 fw-semibold">Personal Details</h4>#}
+{#        </div>#}
+{#        <div class="card-body p-4 p-md-5 bg-white">#}
+{##}
+{#          <div class="text-center mb-5">#}
+{#            <div class="position-relative d-inline-block">#}
+{#              <img src="{{ data.photo }}"#}
+{#                   class="rounded-circle shadow-lg border border-4 border-white"#}
+{#                   alt="Profile" style="width:180px; height:180px; object-fit:cover;">#}
+{#              <span class="position-absolute bottom-0 end-0 bg-success rounded-circle p-2 border border-3 border-white"></span>#}
+{#            </div>#}
+{#          </div>#}
+{##}
+{#          <dl class="row g-4 mb-0">#}
+{#            <dt class="col-sm-4 text-end fw-semibold text-muted">Reg. No</dt>#}
+{#            <dd class="col-sm-8 fs-5 mb-0">{{ data.registerationnumber|default:"—" }}</dd>#}
+{##}
+{#            <dt class="col-sm-4 text-end fw-semibold text-muted">Full Name</dt>#}
+{#            <dd class="col-sm-8 fs-5 mb-0">{{ data.name|default:"—" }}</dd>#}
+{##}
+{#            <dt class="col-sm-4 text-end fw-semibold text-muted">Gender</dt>#}
+{#            <dd class="col-sm-8 fs-5 mb-0">{{ data.gender|default:"—" }}</dd>#}
+{##}
+{#            <dt class="col-sm-4 text-end fw-semibold text-muted">Date of Birth</dt>#}
+{#            <dd class="col-sm-8 fs-5 mb-0">{{ data.Dob }}</dd>#}
+{##}
+{#            <dt class="col-sm-4 text-end fw-semibold text-muted">Email</dt>#}
+{#            <dd class="col-sm-8 fs-5 mb-0">{{ data.email|default:"—" }}</dd>#}
+{##}
+{#            <dt class="col-sm-4 text-end fw-semibold text-muted">Phone</dt>#}
+{#            <dd class="col-sm-8 fs-5 mb-0">{{ data.phnum|default:"—" }}</dd>#}
+{##}
+{#            <dt class="col-sm-4 text-end fw-semibold text-muted">Course</dt>#}
+{#            <dd class="col-sm-8 fs-5 mb-0">{{ data.course|default:"—" }}</dd>#}
+{#          </dl>#}
+{##}
+{#          <div class="text-center mt-5 pt-4">#}
+{#            <a href="/myapp/edit_profile_get/" class="btn btn-primary btn-lg px-5 rounded-pill shadow">#}
+{#              <i class="bi bi-pencil me-2"></i> Edit Profile#}
+{#            </a>#}
+{#          </div>#}
+{##}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#    </div>#}
+{#  </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{##}
+{##}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container mt-5">#}
+{#    <div class="row justify-content-center">#}
+{#        <div class="col-lg-8 col-md-10">#}
+{##}
+{#            <h2 class="mb-4 text-center">View Profile</h2>#}
+{##}
+{#            {% if messages %}#}
+{#                {% for message in messages %}#}
+{#                    <div class="alert alert-warning alert-dismissible fade show" role="alert">#}
+{#                        {{ message }}#}
+{#                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
+{#                    </div>#}
+{#                {% endfor %}#}
+{#            {% endif %}#}
+{##}
+{#            <div class="card shadow-sm border mb-5">#}
+{#                <div class="card-body p-4 p-md-5">#}
+{##}
+{#                    <div class="text-center mb-5">#}
+{#                        <img src="{{ data.photo }}"#}
+{#                             alt="Profile Photo"#}
+{#                             class="rounded-circle border border-3 border-light shadow-sm"#}
+{#                             style="width: 140px; height: 140px; object-fit: cover;">#}
+{#                    </div>#}
+{##}
+{#                    <div class="row row-cols-1 row-cols-sm-2 g-4">#}
+{##}
+{#                        <div class="col">#}
+{#                            <div class="d-flex flex-column">#}
+{#                                <span class="text-muted small fw-medium">Registration No</span>#}
+{#                                <span class="fs-5">{{ data.registerationnumber|default:"—" }}</span>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col">#}
+{#                            <div class="d-flex flex-column">#}
+{#                                <span class="text-muted small fw-medium">Full Name</span>#}
+{#                                <span class="fs-5">{{ data.name|default:"—" }}</span>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col">#}
+{#                            <div class="d-flex flex-column">#}
+{#                                <span class="text-muted small fw-medium">Gender</span>#}
+{#                                <span class="fs-5">{{ data.gender|default:"—" }}</span>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col">#}
+{#                            <div class="d-flex flex-column">#}
+{#                                <span class="text-muted small fw-medium">Date of Birth</span>#}
+{#                                <span class="fs-5">{{ data.Dob|date:"d M Y"|default:"—" }}</span>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col">#}
+{#                            <div class="d-flex flex-column">#}
+{#                                <span class="text-muted small fw-medium">Email address</span>#}
+{#                                <span class="fs-5">{{ data.email|default:"—" }}</span>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col">#}
+{#                            <div class="d-flex flex-column">#}
+{#                                <span class="text-muted small fw-medium">Phone Number</span>#}
+{#                                <span class="fs-5">{{ data.phnum|default:"—" }}</span>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col">#}
+{#                            <div class="d-flex flex-column">#}
+{#                                <span class="text-muted small fw-medium">Course</span>#}
+{#                                <span class="fs-5">{{ data.course|default:"—" }}</span>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                    </div>#}
+{##}
+{#                    <div class="text-center mt-5 pt-4">#}
+{#                        <a href="/myapp/edit_profile_get/"#}
+{#                           class="btn btn-primary px-5 py-2">#}
+{#                            Edit Profile#}
+{#                        </a>#}
+{#                    </div>#}
+{##}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{##}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<div class="container mt-5">#}
+{#    <div class="row justify-content-center">#}
+{#        <div class="col-lg-9 col-md-10">#}
+{##}
+{#            <h2 class="mb-4 text-center fw-semibold">Student Profile</h2>#}
+{##}
+{#            {% if messages %}#}
+{#                {% for message in messages %}#}
+{#                    <div class="alert alert-warning alert-dismissible fade show" role="alert">#}
+{#                        {{ message }}#}
+{#                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
+{#                    </div>#}
+{#                {% endfor %}#}
+{#            {% endif %}#}
+{##}
+{#            <div class="card shadow-sm border rounded-3 mb-5">#}
+{#                <div class="card-body p-4 p-lg-5">#}
+{##}
+{#                    <!-- Profile Photo -->#}
+{#                    <div class="text-center mb-5">#}
+{#                        <div class="border border-2 border-light rounded-circle shadow-sm d-inline-block p-2 bg-white">#}
+{#                            <img src="{{ data.photo }}"#}
+{#                                 alt="Profile Photo"#}
+{#                                 class="rounded-circle"#}
+{#                                 style="width: 130px; height: 130px; object-fit: cover;">#}
+{#                        </div>#}
+{#                    </div>#}
+{##}
+{#                    <!-- Details with individual borders -->#}
+{#                    <div class="row g-3">#}
+{##}
+{#                        <div class="col-md-6">#}
+{#                            <div class="border rounded p-3 bg-light-subtle">#}
+{#                                <label class="form-label fw-medium text-muted small mb-1">Registration No</label>#}
+{#                                <div class="fs-5 fw-normal">{{ data.registerationnumber|default:"—" }}</div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-md-6">#}
+{#                            <div class="border rounded p-3 bg-light-subtle">#}
+{#                                <label class="form-label fw-medium text-muted small mb-1">Full Name</label>#}
+{#                                <div class="fs-5 fw-normal">{{ data.name|default:"—" }}</div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-md-6">#}
+{#                            <div class="border rounded p-3 bg-light-subtle">#}
+{#                                <label class="form-label fw-medium text-muted small mb-1">Gender</label>#}
+{#                                <div class="fs-5 fw-normal">{{ data.gender|default:"—" }}</div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-md-6">#}
+{#                            <div class="border rounded p-3 bg-light-subtle">#}
+{#                                <label class="form-label fw-medium text-muted small mb-1">Date of Birth</label>#}
+{#                                <div class="fs-5 fw-normal">{{ data.Dob|date:"d M Y"|default:"—" }}</div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-md-6">#}
+{#                            <div class="border rounded p-3 bg-light-subtle">#}
+{#                                <label class="form-label fw-medium text-muted small mb-1">Email Address</label>#}
+{#                                <div class="fs-5 fw-normal">{{ data.email|default:"—" }}</div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-md-6">#}
+{#                            <div class="border rounded p-3 bg-light-subtle">#}
+{#                                <label class="form-label fw-medium text-muted small mb-1">Phone Number</label>#}
+{#                                <div class="fs-5 fw-normal">{{ data.phnum|default:"—" }}</div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="col-12">#}
+{#                            <div class="border rounded p-3 bg-light-subtle">#}
+{#                                <label class="form-label fw-medium text-muted small mb-1">Course</label>#}
+{#                                <div class="fs-5 fw-normal">{{ data.course|default:"—" }}</div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                    </div>#}
+{##}
+{#                    <!-- Edit Button -->#}
+{#                    <div class="text-center mt-5 pt-3">#}
+{#                        <a href="/myapp/edit_profile_get/"#}
+{#                           class="btn btn-primary px-5 py-2 fw-medium">#}
+{#                            Edit Profile#}
+{#                        </a>#}
+{#                    </div>#}
+{##}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{##}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<style>#}
+{#    * {#}
+{#        margin: 0;#}
+{#        padding: 0;#}
+{#        box-sizing: border-box;#}
+{#    }#}
+{##}
+{#    body {#}
+{#        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);#}
+{#        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;#}
+{#        min-height: 100vh;#}
+{#        position: relative;#}
+{#    }#}
+{##}
+{#    /* Decorative gradient blobs */#}
+{#    body::before {#}
+{#        content: '';#}
+{#        position: fixed;#}
+{#        bottom: -200px;#}
+{#        right: -200px;#}
+{#        width: 600px;#}
+{#        height: 600px;#}
+{#        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);#}
+{#        border-radius: 50%;#}
+{#        opacity: 0.6;#}
+{#        z-index: 0;#}
+{#    }#}
+{##}
+{#    body::after {#}
+{#        content: '';#}
+{#        position: fixed;#}
+{#        bottom: -100px;#}
+{#        right: -100px;#}
+{#        width: 400px;#}
+{#        height: 400px;#}
+{#        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);#}
+{#        border-radius: 50%;#}
+{#        opacity: 0.5;#}
+{#        z-index: 0;#}
+{#    }#}
+{##}
+{#    .profile-wrapper {#}
+{#        padding: 3rem 1rem;#}
+{#        position: relative;#}
+{#        z-index: 1;#}
+{#    }#}
+{##}
+{#    .container {#}
+{#        max-width: 1200px;#}
+{#        margin: 0 auto;#}
+{#    }#}
+{##}
+{#    /* Main Card */#}
+{#    .profile-main-card {#}
+{#        background: #ffffff;#}
+{#        border-radius: 20px;#}
+{#        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);#}
+{#        overflow: hidden;#}
+{#        position: relative;#}
+{#    }#}
+{##}
+{#    .card-header {#}
+{#        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);#}
+{#        padding: 2rem;#}
+{#        color: white;#}
+{#        text-align: center;#}
+{#    }#}
+{##}
+{#    .card-header h2 {#}
+{#        font-size: 1.75rem;#}
+{#        font-weight: 600;#}
+{#        margin: 0;#}
+{#    }#}
+{##}
+{#    .card-header p {#}
+{#        margin: 0.5rem 0 0 0;#}
+{#        opacity: 0.9;#}
+{#        font-size: 0.95rem;#}
+{#    }#}
+{##}
+{#    .card-body-main {#}
+{#        padding: 0;#}
+{#    }#}
+{##}
+{#    /* Alert */#}
+{#    .alert-box {#}
+{#        background: #fff3cd;#}
+{#        border-left: 4px solid #ffc107;#}
+{#        color: #856404;#}
+{#        padding: 1rem 1.5rem;#}
+{#        margin: 1.5rem;#}
+{#        border-radius: 8px;#}
+{#        position: relative;#}
+{#    }#}
+{##}
+{#    .alert-box .btn-close {#}
+{#        position: absolute;#}
+{#        right: 1rem;#}
+{#        top: 50%;#}
+{#        transform: translateY(-50%);#}
+{#        background: transparent;#}
+{#        border: none;#}
+{#        font-size: 1.2rem;#}
+{#        cursor: pointer;#}
+{#        opacity: 0.6;#}
+{#    }#}
+{##}
+{#    .alert-box .btn-close:hover {#}
+{#        opacity: 1;#}
+{#    }#}
+{##}
+{#    /* Profile Section Layout */#}
+{#    .profile-content {#}
+{#        display: grid;#}
+{#        grid-template-columns: 350px 1fr;#}
+{#        gap: 2rem;#}
+{#        padding: 2rem;#}
+{#    }#}
+{##}
+{#    @media (max-width: 968px) {#}
+{#        .profile-content {#}
+{#            grid-template-columns: 1fr;#}
+{#        }#}
+{#    }#}
+{##}
+{#    /* Left Side - Profile Card */#}
+{#    .profile-card-left {#}
+{#        background: #ffffff;#}
+{#        border-radius: 16px;#}
+{#        padding: 2rem;#}
+{#        text-align: center;#}
+{#        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);#}
+{#        height: fit-content;#}
+{#    }#}
+{##}
+{#    .profile-photo-container {#}
+{#        margin-bottom: 1.5rem;#}
+{#    }#}
+{##}
+{#    .profile-photo-wrapper {#}
+{#        width: 140px;#}
+{#        height: 140px;#}
+{#        margin: 0 auto;#}
+{#        border-radius: 50%;#}
+{#        overflow: hidden;#}
+{#        border: 4px solid #f0f0f0;#}
+{#        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);#}
+{#    }#}
+{##}
+{#    .profile-photo-wrapper img {#}
+{#        width: 100%;#}
+{#        height: 100%;#}
+{#        object-fit: cover;#}
+{#    }#}
+{##}
+{#    .profile-name {#}
+{#        font-size: 1.5rem;#}
+{#        font-weight: 600;#}
+{#        color: #2d3748;#}
+{#        margin: 1rem 0 0.5rem 0;#}
+{#    }#}
+{##}
+{#    .profile-regno {#}
+{#        font-size: 0.9rem;#}
+{#        color: #718096;#}
+{#        margin-bottom: 2rem;#}
+{#    }#}
+{##}
+{#    .profile-info-item {#}
+{#        text-align: left;#}
+{#        padding: 0.75rem 0;#}
+{#        border-bottom: 1px solid #f0f0f0;#}
+{#    }#}
+{##}
+{#    .profile-info-item:last-child {#}
+{#        border-bottom: none;#}
+{#    }#}
+{##}
+{#    .info-label {#}
+{#        font-size: 0.75rem;#}
+{#        text-transform: uppercase;#}
+{#        color: #a0aec0;#}
+{#        font-weight: 600;#}
+{#        letter-spacing: 0.5px;#}
+{#        margin-bottom: 0.25rem;#}
+{#    }#}
+{##}
+{#    .info-value {#}
+{#        font-size: 0.95rem;#}
+{#        color: #2d3748;#}
+{#        font-weight: 500;#}
+{#    }#}
+{##}
+{#    /* Right Side - Details Grid */#}
+{#    .profile-details-section {#}
+{#        background: #ffffff;#}
+{#        border-radius: 16px;#}
+{#        padding: 2rem;#}
+{#        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);#}
+{#    }#}
+{##}
+{#    .section-title {#}
+{#        font-size: 1.25rem;#}
+{#        font-weight: 600;#}
+{#        color: #2d3748;#}
+{#        margin-bottom: 1.5rem;#}
+{#    }#}
+{##}
+{#    .details-grid {#}
+{#        display: grid;#}
+{#        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));#}
+{#        gap: 1.25rem;#}
+{#        margin-bottom: 2rem;#}
+{#    }#}
+{##}
+{#    .detail-card {#}
+{#        background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);#}
+{#        border: 1px solid #e2e8f0;#}
+{#        border-radius: 12px;#}
+{#        padding: 1.25rem;#}
+{#        transition: all 0.3s ease;#}
+{#    }#}
+{##}
+{#    .detail-card:hover {#}
+{#        transform: translateY(-2px);#}
+{#        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);#}
+{#        border-color: #667eea;#}
+{#    }#}
+{##}
+{#    .detail-card-label {#}
+{#        font-size: 0.8rem;#}
+{#        text-transform: uppercase;#}
+{#        color: #718096;#}
+{#        font-weight: 600;#}
+{#        letter-spacing: 0.5px;#}
+{#        margin-bottom: 0.5rem;#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        gap: 0.5rem;#}
+{#    }#}
+{##}
+{#    .detail-card-label::before {#}
+{#        content: '';#}
+{#        width: 8px;#}
+{#        height: 8px;#}
+{#        border-radius: 50%;#}
+{#        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);#}
+{#    }#}
+{##}
+{#    .detail-card-value {#}
+{#        font-size: 1.1rem;#}
+{#        color: #2d3748;#}
+{#        font-weight: 500;#}
+{#        word-break: break-word;#}
+{#    }#}
+{##}
+{#    /* Edit Button */#}
+{#    .edit-button-section {#}
+{#        text-align: center;#}
+{#        padding-top: 1.5rem;#}
+{#        border-top: 2px solid #f0f0f0;#}
+{#    }#}
+{##}
+{#    .btn-edit-profile {#}
+{#        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);#}
+{#        color: white;#}
+{#        border: none;#}
+{#        border-radius: 50px;#}
+{#        padding: 0.875rem 3rem;#}
+{#        font-size: 1rem;#}
+{#        font-weight: 600;#}
+{#        text-decoration: none;#}
+{#        display: inline-block;#}
+{#        box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);#}
+{#        transition: all 0.3s ease;#}
+{#    }#}
+{##}
+{#    .btn-edit-profile:hover {#}
+{#        transform: translateY(-2px);#}
+{#        box-shadow: 0 6px 20px rgba(245, 87, 108, 0.5);#}
+{#        color: white;#}
+{#    }#}
+{##}
+{#    .btn-edit-profile:active {#}
+{#        transform: translateY(0);#}
+{#    }#}
+{##}
+{#    /* Responsive */#}
+{#    @media (max-width: 768px) {#}
+{#        .profile-content {#}
+{#            padding: 1.5rem;#}
+{#        }#}
+{##}
+{#        .details-grid {#}
+{#            grid-template-columns: 1fr;#}
+{#        }#}
+{##}
+{#        .card-header h2 {#}
+{#            font-size: 1.5rem;#}
+{#        }#}
+{#    }#}
+{#</style>#}
+{##}
+{#<div class="profile-wrapper">#}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-12">#}
+{##}
+{#                {% if messages %}#}
+{#                    {% for message in messages %}#}
+{#                        <div class="alert-box">#}
+{#                            {{ message }}#}
+{#                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">×</button>#}
+{#                        </div>#}
+{#                    {% endfor %}#}
+{#                {% endif %}#}
+{##}
+{#                <div class="profile-main-card">#}
+{##}
+{#                    <div class="card-header">#}
+{#                        <h2>Student Profile</h2>#}
+{#                        <p>Welcome to your student portal</p>#}
+{#                    </div>#}
+{##}
+{#                    <div class="card-body-main">#}
+{#                        <div class="profile-content">#}
+{##}
+{#                            <!-- Left Side - Profile Card -->#}
+{#                            <div class="profile-card-left">#}
+{#                                <div class="profile-photo-container">#}
+{#                                    <div class="profile-photo-wrapper">#}
+{#                                        <img src="{{ data.photo }}" alt="Profile Photo">#}
+{#                                    </div>#}
+{#                                </div>#}
+{##}
+{#                                <div class="profile-name">{{ data.name|default:"Student Name" }}</div>#}
+{#                                <div class="profile-regno">{{ data.registerationnumber|default:"—" }}</div>#}
+{##}
+{#                                <div class="profile-info-item">#}
+{#                                    <div class="info-label">Email</div>#}
+{#                                    <div class="info-value">{{ data.email|default:"—" }}</div>#}
+{#                                </div>#}
+{##}
+{#                                <div class="profile-info-item">#}
+{#                                    <div class="info-label">Phone</div>#}
+{#                                    <div class="info-value">{{ data.phnum|default:"—" }}</div>#}
+{#                                </div>#}
+{##}
+{#                                <div class="profile-info-item">#}
+{#                                    <div class="info-label">Date of Birth</div>#}
+{#                                    <div class="info-value">{{ data.Dob|date:"d M Y"|default:"—" }}</div>#}
+{#                                </div>#}
+{#                            </div>#}
+{##}
+{#                            <!-- Right Side - Details -->#}
+{#                            <div class="profile-details-section">#}
+{#                                <h3 class="section-title">Personal Information</h3>#}
+{##}
+{#                                <div class="details-grid">#}
+{#                                    <div class="detail-card">#}
+{#                                        <div class="detail-card-label">Registration Number</div>#}
+{#                                        <div class="detail-card-value">{{ data.registerationnumber|default:"—" }}</div>#}
+{#                                    </div>#}
+{##}
+{#                                    <div class="detail-card">#}
+{#                                        <div class="detail-card-label">Full Name</div>#}
+{#                                        <div class="detail-card-value">{{ data.name|default:"—" }}</div>#}
+{#                                    </div>#}
+{##}
+{#                                    <div class="detail-card">#}
+{#                                        <div class="detail-card-label">Gender</div>#}
+{#                                        <div class="detail-card-value">{{ data.gender|default:"—" }}</div>#}
+{#                                    </div>#}
+{##}
+{#                                    <div class="detail-card">#}
+{#                                        <div class="detail-card-label">Date of Birth</div>#}
+{#                                        <div class="detail-card-value">{{ data.Dob|date:"d M Y"|default:"—" }}</div>#}
+{#                                    </div>#}
+{##}
+{#                                    <div class="detail-card">#}
+{#                                        <div class="detail-card-label">Email Address</div>#}
+{#                                        <div class="detail-card-value">{{ data.email|default:"—" }}</div>#}
+{#                                    </div>#}
+{##}
+{#                                    <div class="detail-card">#}
+{#                                        <div class="detail-card-label">Phone Number</div>#}
+{#                                        <div class="detail-card-value">{{ data.phnum|default:"—" }}</div>#}
+{#                                    </div>#}
+{##}
+{#                                    <div class="detail-card" style="grid-column: 1 / -1;">#}
+{#                                        <div class="detail-card-label">Course</div>#}
+{#                                        <div class="detail-card-value">{{ data.course|default:"—" }}</div>#}
+{#                                    </div>#}
+{#                                </div>#}
+{##}
+{#                                <div class="edit-button-section">#}
+{#                                    <a href="/myapp/edit_profile_get/" class="btn-edit-profile">#}
+{#                                        Edit Profile#}
+{#                                    </a>#}
+{#                                </div>#}
+{#                            </div>#}
+{##}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{##}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{##}
+{##}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<style>#}
+{#    * {#}
+{#        margin: 0;#}
+{#        padding: 0;#}
+{#        box-sizing: border-box;#}
+{#    }#}
+{##}
+{#    body {#}
+{#        background-color: #f5f5f5;#}
+{#        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;#}
+{#        line-height: 1.6;#}
+{#    }#}
+{##}
+{#    .profile-page {#}
+{#        max-width: 1200px;#}
+{#        margin: 2rem auto;#}
+{#        background: white;#}
+{#        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);#}
+{#    }#}
+{##}
+{#    /* Hero Banner Section */#}
+{#    .hero-banner {#}
+{#        position: relative;#}
+{#        height: 350px;#}
+{#        background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=350&fit=crop') center/cover;#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        padding: 0 3rem;#}
+{#    }#}
+{##}
+{#    .hero-banner::before {#}
+{#        content: '';#}
+{#        position: absolute;#}
+{#        top: 0;#}
+{#        left: 0;#}
+{#        right: 0;#}
+{#        bottom: 0;#}
+{#        background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3));#}
+{#    }#}
+{##}
+{#    .hero-content {#}
+{#        position: relative;#}
+{#        z-index: 2;#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        gap: 2rem;#}
+{#        width: 100%;#}
+{#    }#}
+{##}
+{#    .hero-photo {#}
+{#        width: 200px;#}
+{#        height: 200px;#}
+{#        border-radius: 50%;#}
+{#        border: 6px solid white;#}
+{#        overflow: hidden;#}
+{#        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);#}
+{#        flex-shrink: 0;#}
+{#    }#}
+{##}
+{#    .hero-photo img {#}
+{#        width: 100%;#}
+{#        height: 100%;#}
+{#        object-fit: cover;#}
+{#    }#}
+{##}
+{#    .hero-text {#}
+{#        color: white;#}
+{#    }#}
+{##}
+{#    .hero-text h1 {#}
+{#        font-size: 2.5rem;#}
+{#        font-weight: 700;#}
+{#        margin-bottom: 0.5rem;#}
+{#        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);#}
+{#    }#}
+{##}
+{#    .hero-text .subtitle {#}
+{#        font-size: 1.1rem;#}
+{#        opacity: 0.95;#}
+{#        line-height: 1.7;#}
+{#        max-width: 700px;#}
+{#    }#}
+{##}
+{#    /* Navigation Tabs */#}
+{#    .nav-tabs-custom {#}
+{#        background: white;#}
+{#        border-bottom: 2px solid #e0e0e0;#}
+{#        display: flex;#}
+{#        padding: 0;#}
+{#        margin: 0;#}
+{#        list-style: none;#}
+{#    }#}
+{##}
+{#    .nav-tabs-custom li {#}
+{#        flex: 1;#}
+{#    }#}
+{##}
+{#    .nav-tabs-custom li a {#}
+{#        display: block;#}
+{#        padding: 1rem;#}
+{#        text-align: center;#}
+{#        text-decoration: none;#}
+{#        color: #666;#}
+{#        font-weight: 500;#}
+{#        font-size: 1rem;#}
+{#        border-bottom: 3px solid transparent;#}
+{#        transition: all 0.3s ease;#}
+{#    }#}
+{##}
+{#    .nav-tabs-custom li a:hover {#}
+{#        color: #1976d2;#}
+{#        background: #f8f9fa;#}
+{#    }#}
+{##}
+{#    .nav-tabs-custom li a.active {#}
+{#        color: #1976d2;#}
+{#        border-bottom-color: #1976d2;#}
+{#    }#}
+{##}
+{#    /* Main Content Area */#}
+{#    .content-area {#}
+{#        display: grid;#}
+{#        grid-template-columns: 350px 1fr;#}
+{#        min-height: 500px;#}
+{#    }#}
+{##}
+{#    /* Left Sidebar */#}
+{#    .sidebar {#}
+{#        background: #f8f9fa;#}
+{#        padding: 2rem 1.5rem;#}
+{#        border-right: 1px solid #e0e0e0;#}
+{#    }#}
+{##}
+{#    .sidebar-section {#}
+{#        margin-bottom: 2.5rem;#}
+{#    }#}
+{##}
+{#    .sidebar-section:last-child {#}
+{#        margin-bottom: 0;#}
+{#    }#}
+{##}
+{#    .sidebar-title {#}
+{#        font-size: 1.3rem;#}
+{#        font-weight: 600;#}
+{#        color: #666;#}
+{#        margin-bottom: 1.5rem;#}
+{#        text-align: center;#}
+{#    }#}
+{##}
+{#    /* Info Items in Sidebar */#}
+{#    .info-grid {#}
+{#        display: grid;#}
+{#        grid-template-columns: repeat(3, 1fr);#}
+{#        gap: 1.5rem;#}
+{#        text-align: center;#}
+{#    }#}
+{##}
+{#    .info-item {#}
+{#        display: flex;#}
+{#        flex-direction: column;#}
+{#        align-items: center;#}
+{#        gap: 0.5rem;#}
+{#    }#}
+{##}
+{#    .info-icon {#}
+{#        font-size: 2rem;#}
+{#        color: #666;#}
+{#    }#}
+{##}
+{#    .info-label {#}
+{#        font-size: 0.85rem;#}
+{#        color: #666;#}
+{#        font-weight: 500;#}
+{#    }#}
+{##}
+{#    /* References */#}
+{#    .reference-item {#}
+{#        background: white;#}
+{#        padding: 1rem;#}
+{#        border-radius: 8px;#}
+{#        margin-bottom: 1rem;#}
+{#        border: 1px solid #e0e0e0;#}
+{#    }#}
+{##}
+{#    .reference-item:last-child {#}
+{#        margin-bottom: 0;#}
+{#    }#}
+{##}
+{#    .reference-name {#}
+{#        font-weight: 600;#}
+{#        color: #333;#}
+{#        margin-bottom: 0.25rem;#}
+{#    }#}
+{##}
+{#    .reference-title {#}
+{#        font-size: 0.9rem;#}
+{#        color: #666;#}
+{#        margin-bottom: 0.5rem;#}
+{#    }#}
+{##}
+{#    .reference-phone {#}
+{#        font-size: 0.85rem;#}
+{#        color: #888;#}
+{#    }#}
+{##}
+{#    /* Right Content Area */#}
+{#    .main-content {#}
+{#        padding: 2rem;#}
+{#    }#}
+{##}
+{#    .content-section {#}
+{#        margin-bottom: 2rem;#}
+{#    }#}
+{##}
+{#    .section-title {#}
+{#        font-size: 1.5rem;#}
+{#        font-weight: 600;#}
+{#        color: #666;#}
+{#        margin-bottom: 1.5rem;#}
+{#    }#}
+{##}
+{#    /* Skills with Progress Bars */#}
+{#    .skills-grid {#}
+{#        display: grid;#}
+{#        grid-template-columns: repeat(2, 1fr);#}
+{#        gap: 1.5rem;#}
+{#    }#}
+{##}
+{#    .skill-item {#}
+{#        margin-bottom: 0.5rem;#}
+{#    }#}
+{##}
+{#    .skill-header {#}
+{#        display: flex;#}
+{#        justify-content: space-between;#}
+{#        margin-bottom: 0.5rem;#}
+{#    }#}
+{##}
+{#    .skill-name {#}
+{#        font-weight: 500;#}
+{#        color: #333;#}
+{#    }#}
+{##}
+{#    .skill-percentage {#}
+{#        color: #666;#}
+{#        font-size: 0.9rem;#}
+{#    }#}
+{##}
+{#    .progress-bar {#}
+{#        height: 8px;#}
+{#        background: #e0e0e0;#}
+{#        border-radius: 10px;#}
+{#        overflow: hidden;#}
+{#    }#}
+{##}
+{#    .progress-fill {#}
+{#        height: 100%;#}
+{#        background: #1976d2;#}
+{#        border-radius: 10px;#}
+{#        transition: width 0.3s ease;#}
+{#    }#}
+{##}
+{#    /* Information Table */#}
+{#    .info-table {#}
+{#        width: 100%;#}
+{#        border-collapse: collapse;#}
+{#        margin-top: 1rem;#}
+{#    }#}
+{##}
+{#    .info-table tr {#}
+{#        border-bottom: 1px solid #e0e0e0;#}
+{#    }#}
+{##}
+{#    .info-table tr:last-child {#}
+{#        border-bottom: none;#}
+{#    }#}
+{##}
+{#    .info-table td {#}
+{#        padding: 1rem;#}
+{#    }#}
+{##}
+{#    .info-table td:first-child {#}
+{#        font-weight: 600;#}
+{#        color: #666;#}
+{#        width: 200px;#}
+{#    }#}
+{##}
+{#    .info-table td:last-child {#}
+{#        color: #333;#}
+{#    }#}
+{##}
+{#    /* Action Buttons */#}
+{#    .action-buttons {#}
+{#        display: flex;#}
+{#        gap: 1rem;#}
+{#        margin-top: 2rem;#}
+{#    }#}
+{##}
+{#    .btn-action {#}
+{#        padding: 0.75rem 2rem;#}
+{#        border-radius: 50px;#}
+{#        text-decoration: none;#}
+{#        font-weight: 500;#}
+{#        transition: all 0.3s ease;#}
+{#        display: inline-block;#}
+{#        border: 2px solid #1976d2;#}
+{#    }#}
+{##}
+{#    .btn-primary {#}
+{#        background: #1976d2;#}
+{#        color: white;#}
+{#    }#}
+{##}
+{#    .btn-primary:hover {#}
+{#        background: #1565c0;#}
+{#        transform: translateY(-2px);#}
+{#        box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);#}
+{#    }#}
+{##}
+{#    .btn-secondary {#}
+{#        background: white;#}
+{#        color: #1976d2;#}
+{#    }#}
+{##}
+{#    .btn-secondary:hover {#}
+{#        background: #f5f5f5;#}
+{#    }#}
+{##}
+{#    /* Alert */#}
+{#    .alert-message {#}
+{#        background: #fff3cd;#}
+{#        border-left: 4px solid #ffc107;#}
+{#        color: #856404;#}
+{#        padding: 1rem 1.5rem;#}
+{#        margin-bottom: 1.5rem;#}
+{#        border-radius: 4px;#}
+{#        position: relative;#}
+{#    }#}
+{##}
+{#    .alert-message .btn-close {#}
+{#        position: absolute;#}
+{#        right: 1rem;#}
+{#        top: 50%;#}
+{#        transform: translateY(-50%);#}
+{#        background: transparent;#}
+{#        border: none;#}
+{#        font-size: 1.2rem;#}
+{#        cursor: pointer;#}
+{#        opacity: 0.6;#}
+{#    }#}
+{##}
+{#    /* Responsive Design */#}
+{#    @media (max-width: 968px) {#}
+{#        .content-area {#}
+{#            grid-template-columns: 1fr;#}
+{#        }#}
+{##}
+{#        .hero-content {#}
+{#            flex-direction: column;#}
+{#            text-align: center;#}
+{#        }#}
+{##}
+{#        .hero-text h1 {#}
+{#            font-size: 2rem;#}
+{#        }#}
+{##}
+{#        .sidebar {#}
+{#            border-right: none;#}
+{#            border-bottom: 1px solid #e0e0e0;#}
+{#        }#}
+{##}
+{#        .skills-grid {#}
+{#            grid-template-columns: 1fr;#}
+{#        }#}
+{##}
+{#        .nav-tabs-custom {#}
+{#            flex-wrap: wrap;#}
+{#        }#}
+{##}
+{#        .nav-tabs-custom li {#}
+{#            flex: 1 1 50%;#}
+{#        }#}
+{#    }#}
+{##}
+{#    @media (max-width: 576px) {#}
+{#        .hero-banner {#}
+{#            padding: 0 1.5rem;#}
+{#            height: 400px;#}
+{#        }#}
+{##}
+{#        .hero-photo {#}
+{#            width: 150px;#}
+{#            height: 150px;#}
+{#        }#}
+{##}
+{#        .action-buttons {#}
+{#            flex-direction: column;#}
+{#        }#}
+{##}
+{#        .info-grid {#}
+{#            grid-template-columns: repeat(2, 1fr);#}
+{#        }#}
+{#    }#}
+{#</style>#}
+{##}
+{#<div class="profile-page">#}
+{##}
+{#    <!-- Hero Banner -->#}
+{#    <div class="hero-banner">#}
+{#        <div class="hero-content">#}
+{#            <div class="hero-photo">#}
+{#                <img src="{{ data.photo }}" alt="Profile Photo">#}
+{#            </div>#}
+{#            <div class="hero-text">#}
+{#                <h1>{{ data.name|default:"Student Name" }}</h1>#}
+{#                <p class="subtitle">#}
+{#                    Welcome to the student profile portal. This comprehensive profile system provides detailed information#}
+{#                    about student academic records, personal information, and course enrollment. View and manage your#}
+{#                    student information efficiently through this modern interface.#}
+{#                </p>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Navigation Tabs -->#}
+{#    <ul class="nav-tabs-custom">#}
+{#        <li><a href="#" class="active">Home</a></li>#}
+{#        <li><a href="#">Profile</a></li>#}
+{#        <li><a href="#">Resume</a></li>#}
+{#        <li><a href="#">Portfolio</a></li>#}
+{#        <li><a href="#">Contact</a></li>#}
+{#    </ul>#}
+{##}
+{#    <!-- Alerts -->#}
+{#    {% if messages %}#}
+{#        <div style="padding: 1.5rem 2rem 0 2rem;">#}
+{#            {% for message in messages %}#}
+{#                <div class="alert-message">#}
+{#                    {{ message }}#}
+{#                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">×</button>#}
+{#                </div>#}
+{#            {% endfor %}#}
+{#        </div>#}
+{#    {% endif %}#}
+{##}
+{#    <!-- Main Content Area -->#}
+{#    <div class="content-area">#}
+{##}
+{#        <!-- Left Sidebar -->#}
+{#        <div class="sidebar">#}
+{##}
+{#            <!-- Hobbies Section -->#}
+{#            <div class="sidebar-section">#}
+{#                <h3 class="sidebar-title">Interests</h3>#}
+{#                <div class="info-grid">#}
+{#                    <div class="info-item">#}
+{#                        <div class="info-icon">✍️</div>#}
+{#                        <div class="info-label">Writing</div>#}
+{#                    </div>#}
+{#                    <div class="info-item">#}
+{#                        <div class="info-icon">🚴</div>#}
+{#                        <div class="info-label">Cycling</div>#}
+{#                    </div>#}
+{#                    <div class="info-item">#}
+{#                        <div class="info-icon">⚽</div>#}
+{#                        <div class="info-label">Sports</div>#}
+{#                    </div>#}
+{#                    <div class="info-item">#}
+{#                        <div class="info-icon">🎬</div>#}
+{#                        <div class="info-label">Movies</div>#}
+{#                    </div>#}
+{#                    <div class="info-item">#}
+{#                        <div class="info-icon">✈️</div>#}
+{#                        <div class="info-label">Travel</div>#}
+{#                    </div>#}
+{#                    <div class="info-item">#}
+{#                        <div class="info-icon">🎮</div>#}
+{#                        <div class="info-label">Gaming</div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#            <!-- References Section -->#}
+{#            <div class="sidebar-section">#}
+{#                <h3 class="sidebar-title">References</h3>#}
+{#                <div class="reference-item">#}
+{#                    <div class="reference-name">Academic Advisor</div>#}
+{#                    <div class="reference-title">Department Head</div>#}
+{#                    <div class="reference-phone">Phone: +91 123 456 7890</div>#}
+{#                </div>#}
+{#                <div class="reference-item">#}
+{#                    <div class="reference-name">Course Coordinator</div>#}
+{#                    <div class="reference-title">Professor</div>#}
+{#                    <div class="reference-phone">Phone: +91 123 456 7891</div>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+{##}
+{#        <!-- Right Content -->#}
+{#        <div class="main-content">#}
+{##}
+{#            <!-- Skills Section -->#}
+{#            <div class="content-section">#}
+{#                <h2 class="section-title">Academic Skills</h2>#}
+{#                <div class="skills-grid">#}
+{#                    <div>#}
+{#                        <div class="skill-item">#}
+{#                            <div class="skill-header">#}
+{#                                <span class="skill-name">Academic Writing</span>#}
+{#                                <span class="skill-percentage">85%</span>#}
+{#                            </div>#}
+{#                            <div class="progress-bar">#}
+{#                                <div class="progress-fill" style="width: 85%"></div>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="skill-item">#}
+{#                            <div class="skill-header">#}
+{#                                <span class="skill-name">Research</span>#}
+{#                                <span class="skill-percentage">70%</span>#}
+{#                            </div>#}
+{#                            <div class="progress-bar">#}
+{#                                <div class="progress-fill" style="width: 70%"></div>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                    <div>#}
+{#                        <div class="skill-item">#}
+{#                            <div class="skill-header">#}
+{#                                <span class="skill-name">Presentation</span>#}
+{#                                <span class="skill-percentage">90%</span>#}
+{#                            </div>#}
+{#                            <div class="progress-bar">#}
+{#                                <div class="progress-fill" style="width: 90%"></div>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="skill-item">#}
+{#                            <div class="skill-header">#}
+{#                                <span class="skill-name">Team Work</span>#}
+{#                                <span class="skill-percentage">75%</span>#}
+{#                            </div>#}
+{#                            <div class="progress-bar">#}
+{#                                <div class="progress-fill" style="width: 75%"></div>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{##}
+{#                <!-- Action Buttons -->#}
+{#                <div class="action-buttons">#}
+{#                    <a href="/myapp/edit_profile_get/" class="btn-action btn-primary">Edit Profile</a>#}
+{#                    <a href="#" class="btn-action btn-secondary">Download Resume</a>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#            <!-- Student Information Table -->#}
+{#            <div class="content-section">#}
+{#                <h2 class="section-title">Student Information</h2>#}
+{#                <table class="info-table">#}
+{#                    <tr>#}
+{#                        <td>Registration No</td>#}
+{#                        <td>{{ data.registerationnumber|default:"—" }}</td>#}
+{#                    </tr>#}
+{#                    <tr>#}
+{#                        <td>Full Name</td>#}
+{#                        <td>{{ data.name|default:"—" }}</td>#}
+{#                    </tr>#}
+{#                    <tr>#}
+{#                        <td>Gender</td>#}
+{#                        <td>{{ data.gender|default:"—" }}</td>#}
+{#                    </tr>#}
+{#                    <tr>#}
+{#                        <td>Date of Birth</td>#}
+{#                        <td>{{ data.Dob|date:"d-m-Y"|default:"—" }}</td>#}
+{#                    </tr>#}
+{#                    <tr>#}
+{#                        <td>Email Address</td>#}
+{#                        <td>{{ data.email|default:"—" }}</td>#}
+{#                    </tr>#}
+{#                    <tr>#}
+{#                        <td>Phone Number</td>#}
+{#                        <td>{{ data.phnum|default:"—" }}</td>#}
+{#                    </tr>#}
+{#                    <tr>#}
+{#                        <td>Course</td>#}
+{#                        <td>{{ data.course|default:"—" }}</td>#}
+{#                    </tr>#}
+{#                </table>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+{##}
+{#    </div>#}
+{##}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{##}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<style>#}
+{#    * {#}
+{#        margin: 0;#}
+{#        padding: 0;#}
+{#        box-sizing: border-box;#}
+{#    }#}
+{##}
+{#    body {#}
+{#        background: #f5f7fa;#}
+{#        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;#}
+{#        min-height: 100vh;#}
+{#        padding: 2rem 1rem;#}
+{#    }#}
+{##}
+{#    .mobile-container {#}
+{#        max-width: 480px;#}
+{#        margin: 0 auto;#}
+{#        background: white;#}
+{#        border-radius: 30px;#}
+{#        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);#}
+{#        overflow: hidden;#}
+{#        position: relative;#}
+{#    }#}
+{##}
+{#    /* Decorative Blob Background */#}
+{#    .header-section {#}
+{#        position: relative;#}
+{#        background: white;#}
+{#        padding: 2rem 1.5rem 3rem 1.5rem;#}
+{#        overflow: hidden;#}
+{#    }#}
+{##}
+{#    .blob-decoration {#}
+{#        position: absolute;#}
+{#        top: -100px;#}
+{#        right: -100px;#}
+{#        width: 350px;#}
+{#        height: 350px;#}
+{#        background: linear-gradient(135deg, #7dd3c0 0%, #5fb8a3 100%);#}
+{#        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;#}
+{#        z-index: 0;#}
+{#        opacity: 0.9;#}
+{#    }#}
+{##}
+{#    .blob-decoration-small {#}
+{#        position: absolute;#}
+{#        bottom: -50px;#}
+{#        left: -50px;#}
+{#        width: 200px;#}
+{#        height: 200px;#}
+{#        background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);#}
+{#        border-radius: 50% 40% 60% 50% / 70% 30% 40% 60%;#}
+{#        z-index: 0;#}
+{#    }#}
+{##}
+{#    /* Header */#}
+{#    .profile-header {#}
+{#        position: relative;#}
+{#        z-index: 2;#}
+{#        display: flex;#}
+{#        justify-content: space-between;#}
+{#        align-items: center;#}
+{#        margin-bottom: 2rem;#}
+{#    }#}
+{##}
+{#    .header-title {#}
+{#        font-size: 1.5rem;#}
+{#        font-weight: 600;#}
+{#        color: #2c3e50;#}
+{#    }#}
+{##}
+{#    .edit-icon {#}
+{#        width: 40px;#}
+{#        height: 40px;#}
+{#        background: white;#}
+{#        border-radius: 50%;#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        justify-content: center;#}
+{#        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);#}
+{#        cursor: pointer;#}
+{#        transition: all 0.3s ease;#}
+{#        text-decoration: none;#}
+{#        color: #2c3e50;#}
+{#    }#}
+{##}
+{#    .edit-icon:hover {#}
+{#        background: #d3982f;#}
+{#        color: white;#}
+{#        transform: scale(1.1);#}
+{#    }#}
+{##}
+{#    /* Profile Photo */#}
+{#    .photo-container {#}
+{#        position: relative;#}
+{#        z-index: 2;#}
+{#        text-align: center;#}
+{#        margin-bottom: 2rem;#}
+{#    }#}
+{##}
+{#    .profile-photo {#}
+{#        width: 140px;#}
+{#        height: 140px;#}
+{#        border-radius: 50%;#}
+{#        border: 5px solid white;#}
+{#        object-fit: cover;#}
+{#        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);#}
+{#        margin: 0 auto;#}
+{#        display: block;#}
+{#    }#}
+{##}
+{#    /* Alert Messages */#}
+{#    .alert-container {#}
+{#        padding: 0 1.5rem;#}
+{#        margin-bottom: 1rem;#}
+{#    }#}
+{##}
+{#    .alert-item {#}
+{#        background: #fff3cd;#}
+{#        border-left: 4px solid #ffc107;#}
+{#        color: #856404;#}
+{#        padding: 1rem;#}
+{#        border-radius: 8px;#}
+{#        margin-bottom: 0.5rem;#}
+{#        position: relative;#}
+{#        font-size: 0.9rem;#}
+{#    }#}
+{##}
+{#    .alert-item .btn-close {#}
+{#        position: absolute;#}
+{#        right: 0.75rem;#}
+{#        top: 50%;#}
+{#        transform: translateY(-50%);#}
+{#        background: transparent;#}
+{#        border: none;#}
+{#        font-size: 1.2rem;#}
+{#        cursor: pointer;#}
+{#        opacity: 0.6;#}
+{#    }#}
+{##}
+{#    /* Profile Content */#}
+{#    .profile-content {#}
+{#        padding: 1.5rem;#}
+{#    }#}
+{##}
+{#    .info-item {#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        padding: 1.25rem 1rem;#}
+{#        margin-bottom: 0.75rem;#}
+{#        background: #f8f9fa;#}
+{#        border-radius: 12px;#}
+{#        transition: all 0.3s ease;#}
+{#    }#}
+{##}
+{#    .info-item:hover {#}
+{#        background: #e9ecef;#}
+{#        transform: translateX(5px);#}
+{#    }#}
+{##}
+{#    .info-icon-wrapper {#}
+{#        width: 45px;#}
+{#        height: 45px;#}
+{#        background: #2c3e50;#}
+{#        border-radius: 10px;#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        justify-content: center;#}
+{#        margin-right: 1rem;#}
+{#        flex-shrink: 0;#}
+{#    }#}
+{##}
+{#    .info-icon {#}
+{#        font-size: 1.3rem;#}
+{#        color: white;#}
+{#    }#}
+{##}
+{#    .info-details {#}
+{#        flex: 1;#}
+{#    }#}
+{##}
+{#    .info-label {#}
+{#        font-size: 0.85rem;#}
+{#        color: #6c757d;#}
+{#        font-weight: 500;#}
+{#        margin-bottom: 0.15rem;#}
+{#    }#}
+{##}
+{#    .info-value {#}
+{#        font-size: 1rem;#}
+{#        color: #2c3e50;#}
+{#        font-weight: 500;#}
+{#    }#}
+{##}
+{#    /* Bottom Navigation */#}
+{#    .bottom-nav {#}
+{#        display: flex;#}
+{#        justify-content: space-around;#}
+{#        padding: 1.25rem 0;#}
+{#        border-top: 1px solid #e9ecef;#}
+{#        background: white;#}
+{#    }#}
+{##}
+{#    .nav-item {#}
+{#        display: flex;#}
+{#        flex-direction: column;#}
+{#        align-items: center;#}
+{#        gap: 0.35rem;#}
+{#        text-decoration: none;#}
+{#        color: #6c757d;#}
+{#        transition: all 0.3s ease;#}
+{#        cursor: pointer;#}
+{#    }#}
+{##}
+{#    .nav-item:hover,#}
+{#    .nav-item.active {#}
+{#        color: #d38838;#}
+{#    }#}
+{##}
+{#    .nav-icon {#}
+{#        font-size: 1.5rem;#}
+{#    }#}
+{##}
+{#    .nav-label {#}
+{#        font-size: 0.75rem;#}
+{#        font-weight: 500;#}
+{#    }#}
+{##}
+{#    /* Edit Button */#}
+{#    .edit-button-section {#}
+{#        padding: 0 1.5rem 2rem 1.5rem;#}
+{#    }#}
+{##}
+{#    .btn-edit-profile {#}
+{#        width: 100%;#}
+{#        background: linear-gradient(135deg, #7dd3c0 0%, #5fb8a3 100%);#}
+{#        color: white;#}
+{#        border: none;#}
+{#        border-radius: 50px;#}
+{#        padding: 1rem;#}
+{#        font-size: 1rem;#}
+{#        font-weight: 600;#}
+{#        text-decoration: none;#}
+{#        display: block;#}
+{#        text-align: center;#}
+{#        box-shadow: 0 4px 15px rgba(125, 211, 192, 0.3);#}
+{#        transition: all 0.3s ease;#}
+{#    }#}
+{##}
+{#    .btn-edit-profile:hover {#}
+{#        transform: translateY(-2px);#}
+{#        box-shadow: 0 6px 20px rgba(125, 211, 192, 0.4);#}
+{#        color: white;#}
+{#    }#}
+{##}
+{#    /* Responsive adjustments */#}
+{#    @media (max-width: 576px) {#}
+{#        body {#}
+{#            padding: 1rem 0.5rem;#}
+{#        }#}
+{##}
+{#        .mobile-container {#}
+{#            border-radius: 20px;#}
+{#        }#}
+{##}
+{#        .header-section {#}
+{#            padding: 1.5rem 1rem 2rem 1rem;#}
+{#        }#}
+{##}
+{#        .profile-photo {#}
+{#            width: 120px;#}
+{#            height: 120px;#}
+{#        }#}
+{#    }#}
+{##}
+{#    @media (min-width: 768px) {#}
+{#        body {#}
+{#            padding: 3rem 2rem;#}
+{#        }#}
+{#    }#}
+{#</style>#}
+{##}
+{#<div class="mobile-container">#}
+{##}
+{#    <!-- Header with Decorative Blobs -->#}
+{#    <div class="header-section">#}
+{#        <div class="blob-decoration"></div>#}
+{#        <div class="blob-decoration-small"></div>#}
+{##}
+{#        <div class="profile-header">#}
+{#            <h1 class="header-title">Profile</h1>#}
+{#            <a href="/myapp/edit_profile_get/" class="edit-icon">#}
+{#                ✏️#}
+{#            </a>#}
+{#        </div>#}
+{##}
+{#        <div class="photo-container">#}
+{#            <img src="{{ data.photo }}" alt="Profile Photo" class="profile-photo">#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Alert Messages -->#}
+{#    {% if messages %}#}
+{#        <div class="alert-container">#}
+{#            {% for message in messages %}#}
+{#                <div class="alert-item">#}
+{#                    {{ message }}#}
+{#                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">×</button>#}
+{#                </div>#}
+{#            {% endfor %}#}
+{#        </div>#}
+{#    {% endif %}#}
+{##}
+{#    <!-- Profile Information -->#}
+{#    <div class="profile-content">#}
+{##}
+{#        <div class="info-item">#}
+{#            <div class="info-icon-wrapper">#}
+{#                <span class="info-icon">👤</span>#}
+{#            </div>#}
+{#            <div class="info-details">#}
+{#                <div class="info-label">Name</div>#}
+{#                <div class="info-value">{{ data.name|default:"—" }}</div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="info-item">#}
+{#            <div class="info-icon-wrapper">#}
+{#                <span class="info-icon">🎓</span>#}
+{#            </div>#}
+{#            <div class="info-details">#}
+{#                <div class="info-label">Registration No</div>#}
+{#                <div class="info-value">{{ data.registerationnumber|default:"—" }}</div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="info-item">#}
+{#            <div class="info-icon-wrapper">#}
+{#                <span class="info-icon">📚</span>#}
+{#            </div>#}
+{#            <div class="info-details">#}
+{#                <div class="info-label">Course</div>#}
+{#                <div class="info-value">{{ data.course|default:"—" }}</div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="info-item">#}
+{#            <div class="info-icon-wrapper">#}
+{#                <span class="info-icon">⚧</span>#}
+{#            </div>#}
+{#            <div class="info-details">#}
+{#                <div class="info-label">Gender</div>#}
+{#                <div class="info-value">{{ data.gender|default:"—" }}</div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="info-item">#}
+{#            <div class="info-icon-wrapper">#}
+{#                <span class="info-icon">📅</span>#}
+{#            </div>#}
+{#            <div class="info-details">#}
+{#                <div class="info-label">Date of Birth</div>#}
+{#                <div class="info-value">{{ data.Dob|date:"d M Y"|default:"—" }}</div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="info-item">#}
+{#            <div class="info-icon-wrapper">#}
+{#                <span class="info-icon">📞</span>#}
+{#            </div>#}
+{#            <div class="info-details">#}
+{#                <div class="info-label">Phone no.</div>#}
+{#                <div class="info-value">{{ data.phnum|default:"—" }}</div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <div class="info-item">#}
+{#            <div class="info-icon-wrapper">#}
+{#                <span class="info-icon">✉️</span>#}
+{#            </div>#}
+{#            <div class="info-details">#}
+{#                <div class="info-label">E-Mail</div>#}
+{#                <div class="info-value">{{ data.email|default:"—" }}</div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#    </div>#}
+{##}
+{#    <!-- Edit Profile Button -->#}
+{#    <div class="edit-button-section">#}
+{#        <a href="/myapp/edit_profile_get/" class="btn-edit-profile">#}
+{#            Edit Profile#}
+{#        </a>#}
+{#    </div>#}
+{##}
+{#    <!-- Bottom Navigation -->#}
+{#    <div class="bottom-nav">#}
+{#        <div class="nav-item active">#}
+{#            <span class="nav-icon">🏠</span>#}
+{#            <span class="nav-label">Home</span>#}
+{#        </div>#}
+{#        <div class="nav-item">#}
+{#            <span class="nav-icon">⚙️</span>#}
+{#            <span class="nav-label">Settings</span>#}
+{#        </div>#}
+{#        <div class="nav-item">#}
+{#            <span class="nav-icon">📋</span>#}
+{#            <span class="nav-label">Records</span>#}
+{#        </div>#}
+{#        <div class="nav-item">#}
+{#            <span class="nav-icon">👤</span>#}
+{#            <span class="nav-label">Profile</span>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+{##}
+{##}
+{##}
+{#{% extends 'Student/student-index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<style>#}
+{#    * {#}
+{#        margin: 0;#}
+{#        padding: 0;#}
+{#        box-sizing: border-box;#}
+{#    }#}
+{##}
+{#    body {#}
+{#        background: #e8e8e8;#}
+{#        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;#}
+{#        min-height: 100vh;#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        justify-content: center;#}
+{#        padding: 2rem;#}
+{#    }#}
+{##}
+{#    .profile-wrapper {#}
+{#        display: flex;#}
+{#        background: white;#}
+{#        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);#}
+{#        border-radius: 8px;#}
+{#        overflow: hidden;#}
+{#        max-width: 900px;#}
+{#        width: 100%;#}
+{#        min-height: 500px;#}
+{#    }#}
+{##}
+{#    /* Left Sidebar Navigation */#}
+{#    .sidebar-nav {#}
+{#        width: 80px;#}
+{#        background: white;#}
+{#        display: flex;#}
+{#        flex-direction: column;#}
+{#    }#}
+{##}
+{#    .nav-item {#}
+{#        width: 100%;#}
+{#        height: 80px;#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        justify-content: center;#}
+{#        cursor: pointer;#}
+{#        transition: all 0.3s ease;#}
+{#        text-decoration: none;#}
+{#        color: #666;#}
+{#        border-right: 3px solid transparent;#}
+{#    }#}
+{##}
+{#    .nav-item:hover {#}
+{#        background: #f8f8f8;#}
+{#    }#}
+{##}
+{#    .nav-item.active {#}
+{#        background: linear-gradient(135deg, #ff6b9d 0%, #ff5588 100%);#}
+{#        border-right-color: #ff5588;#}
+{#        color: white;#}
+{#    }#}
+{##}
+{#    .nav-icon {#}
+{#        font-size: 1.5rem;#}
+{#    }#}
+{##}
+{#    /* Main Content Area */#}
+{#    .profile-main {#}
+{#        flex: 1;#}
+{#        padding: 3rem 3rem 3rem 4rem;#}
+{#        position: relative;#}
+{#    }#}
+{##}
+{#    /* Profile Header */#}
+{#    .profile-title {#}
+{#        font-size: 3rem;#}
+{#        font-weight: 700;#}
+{#        color: #1a1a1a;#}
+{#        margin-bottom: 2rem;#}
+{#        letter-spacing: -0.02em;#}
+{#    }#}
+{##}
+{#    /* Alert Messages */#}
+{#    .alert-section {#}
+{#        margin-bottom: 1.5rem;#}
+{#    }#}
+{##}
+{#    .alert-message {#}
+{#        background: #fff3cd;#}
+{#        border-left: 4px solid #ffc107;#}
+{#        color: #856404;#}
+{#        padding: 1rem;#}
+{#        border-radius: 4px;#}
+{#        margin-bottom: 0.5rem;#}
+{#        position: relative;#}
+{#        font-size: 0.9rem;#}
+{#    }#}
+{##}
+{#    .alert-message .btn-close {#}
+{#        position: absolute;#}
+{#        right: 0.75rem;#}
+{#        top: 50%;#}
+{#        transform: translateY(-50%);#}
+{#        background: transparent;#}
+{#        border: none;#}
+{#        font-size: 1.2rem;#}
+{#        cursor: pointer;#}
+{#        opacity: 0.6;#}
+{#    }#}
+{##}
+{#    /* Profile Content Layout */#}
+{#    .profile-content {#}
+{#        display: grid;#}
+{#        grid-template-columns: 1fr 200px;#}
+{#        gap: 3rem;#}
+{#    }#}
+{##}
+{#    /* Info Fields */#}
+{#    .info-fields {#}
+{#        display: flex;#}
+{#        flex-direction: column;#}
+{#        gap: 1.5rem;#}
+{#    }#}
+{##}
+{#    .info-field {#}
+{#        display: flex;#}
+{#        flex-direction: column;#}
+{#    }#}
+{##}
+{#    .field-label {#}
+{#        font-size: 0.7rem;#}
+{#        text-transform: uppercase;#}
+{#        letter-spacing: 0.1em;#}
+{#        color: #999;#}
+{#        font-weight: 600;#}
+{#        margin-bottom: 0.5rem;#}
+{#    }#}
+{##}
+{#    .field-value {#}
+{#        font-size: 1rem;#}
+{#        color: #1a1a1a;#}
+{#        font-weight: 400;#}
+{#    }#}
+{##}
+{#    .field-value.password {#}
+{#        letter-spacing: 0.3em;#}
+{#    }#}
+{##}
+{#    /* Profile Photo Section */#}
+{#    .photo-section {#}
+{#        display: flex;#}
+{#        flex-direction: column;#}
+{#        align-items: center;#}
+{#    }#}
+{##}
+{#    .profile-photo-wrapper {#}
+{#        position: relative;#}
+{#        margin-bottom: 1rem;#}
+{#    }#}
+{##}
+{#    .profile-photo {#}
+{#        width: 160px;#}
+{#        height: 160px;#}
+{#        border-radius: 50%;#}
+{#        object-fit: cover;#}
+{#        border: 3px solid #f0f0f0;#}
+{#    }#}
+{##}
+{#    .camera-icon {#}
+{#        position: absolute;#}
+{#        bottom: 8px;#}
+{#        right: 8px;#}
+{#        width: 35px;#}
+{#        height: 35px;#}
+{#        background: white;#}
+{#        border-radius: 50%;#}
+{#        display: flex;#}
+{#        align-items: center;#}
+{#        justify-content: center;#}
+{#        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);#}
+{#        cursor: pointer;#}
+{#        font-size: 1rem;#}
+{#        border: 2px solid #f0f0f0;#}
+{#    }#}
+{##}
+{#    /* Save Button */#}
+{#    .save-button-section {#}
+{#        margin-top: 2rem;#}
+{#        display: flex;#}
+{#        justify-content: flex-end;#}
+{#    }#}
+{##}
+{#    .btn-save {#}
+{#        background: linear-gradient(135deg, #ff6b9d 0%, #ff5588 100%);#}
+{#        color: white;#}
+{#        border: none;#}
+{#        border-radius: 4px;#}
+{#        padding: 0.875rem 3.5rem;#}
+{#        font-size: 0.95rem;#}
+{#        font-weight: 600;#}
+{#        text-transform: uppercase;#}
+{#        letter-spacing: 0.05em;#}
+{#        cursor: pointer;#}
+{#        box-shadow: 0 4px 12px rgba(255, 85, 136, 0.3);#}
+{#        transition: all 0.3s ease;#}
+{#        text-decoration: none;#}
+{#        display: inline-block;#}
+{#        text-align: center;#}
+{#    }#}
+{##}
+{#    .btn-save:hover {#}
+{#        transform: translateY(-2px);#}
+{#        box-shadow: 0 6px 16px rgba(255, 85, 136, 0.4);#}
+{#        color: white;#}
+{#    }#}
+{##}
+{#    .btn-save:active {#}
+{#        transform: translateY(0);#}
+{#    }#}
+{##}
+{#    /* Responsive Design */#}
+{#    @media (max-width: 768px) {#}
+{#        body {#}
+{#            padding: 1rem;#}
+{#        }#}
+{##}
+{#        .profile-wrapper {#}
+{#            flex-direction: column;#}
+{#        }#}
+{##}
+{#        .sidebar-nav {#}
+{#            width: 100%;#}
+{#            flex-direction: row;#}
+{#            height: 60px;#}
+{#        }#}
+{##}
+{#        .nav-item {#}
+{#            width: 25%;#}
+{#            height: 100%;#}
+{#            border-right: none;#}
+{#            border-bottom: 3px solid transparent;#}
+{#        }#}
+{##}
+{#        .nav-item.active {#}
+{#            border-right: none;#}
+{#            border-bottom-color: #ff5588;#}
+{#        }#}
+{##}
+{#        .profile-main {#}
+{#            padding: 2rem 1.5rem;#}
+{#        }#}
+{##}
+{#        .profile-title {#}
+{#            font-size: 2rem;#}
+{#        }#}
+{##}
+{#        .profile-content {#}
+{#            grid-template-columns: 1fr;#}
+{#            gap: 2rem;#}
+{#        }#}
+{##}
+{#        .photo-section {#}
+{#            order: -1;#}
+{#        }#}
+{##}
+{#        .save-button-section {#}
+{#            justify-content: center;#}
+{#        }#}
+{##}
+{#        .btn-save {#}
+{#            width: 100%;#}
+{#        }#}
+{#    }#}
+{#</style>#}
+{##}
+{#<div class="profile-wrapper">#}
+{##}
+{#    <!-- Left Sidebar Navigation -->#}
+{#    <div class="sidebar-nav">#}
+{#        <div class="nav-item">#}
+{#            <span class="nav-icon">👤</span>#}
+{#        </div>#}
+{#        <div class="nav-item active">#}
+{#            <span class="nav-icon">💼</span>#}
+{#        </div>#}
+{#        <div class="nav-item">#}
+{#            <span class="nav-icon">🔔</span>#}
+{#        </div>#}
+{#        <div class="nav-item">#}
+{#            <span class="nav-icon">⚙️</span>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Main Profile Content -->#}
+{#    <div class="profile-main">#}
+{##}
+{#        <h1 class="profile-title">Profile</h1>#}
+{##}
+{#        <!-- Alert Messages -->#}
+{#        {% if messages %}#}
+{#            <div class="alert-section">#}
+{#                {% for message in messages %}#}
+{#                    <div class="alert-message">#}
+{#                        {{ message }}#}
+{#                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">×</button>#}
+{#                    </div>#}
+{#                {% endfor %}#}
+{#            </div>#}
+{#        {% endif %}#}
+{##}
+{#        <div class="profile-content">#}
+{##}
+{#            <!-- Left Side - Info Fields -->#}
+{#            <div class="info-fields">#}
+{##}
+{#                <div class="info-field">#}
+{#                    <label class="field-label">User Name</label>#}
+{#                    <div class="field-value">{{ data.name|default:"—" }}</div>#}
+{#                </div>#}
+{##}
+{#                <div class="info-field">#}
+{#                    <label class="field-label">Registration No</label>#}
+{#                    <div class="field-value">{{ data.registerationnumber|default:"—" }}</div>#}
+{#                </div>#}
+{##}
+{#                <div class="info-field">#}
+{#                    <label class="field-label">E-Mail</label>#}
+{#                    <div class="field-value">{{ data.email|default:"—" }}</div>#}
+{#                </div>#}
+{##}
+{#                <div class="info-field">#}
+{#                    <label class="field-label">Gender</label>#}
+{#                    <div class="field-value">{{ data.gender|default:"—" }}</div>#}
+{#                </div>#}
+{##}
+{#                <div class="info-field">#}
+{#                    <label class="field-label">Course</label>#}
+{#                    <div class="field-value">{{ data.course|default:"—" }}</div>#}
+{#                </div>#}
+{##}
+{#                <div class="info-field">#}
+{#                    <label class="field-label">Location</label>#}
+{#                    <div class="field-value">{{ data.Dob|date:"d M Y"|default:"—" }}</div>#}
+{#                </div>#}
+{##}
+{#                <div class="info-field">#}
+{#                    <label class="field-label">Phone</label>#}
+{#                    <div class="field-value">{{ data.phnum|default:"—" }}</div>#}
+{#                </div>#}
+{##}
+{#            </div>#}
+{##}
+{#            <!-- Right Side - Profile Photo -->#}
+{#            <div class="photo-section">#}
+{#                <div class="profile-photo-wrapper">#}
+{#                    <img src="{{ data.photo }}" alt="Profile Photo" class="profile-photo">#}
+{#                    <div class="camera-icon">📷</div>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+{##}
+{#        <!-- Save Button -->#}
+{#        <div class="save-button-section">#}
+{#            <a href="/myapp/edit_profile_get/" class="btn-save">Save</a>#}
+{#        </div>#}
+{##}
+{#    </div>#}
+{##}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+
+{% extends 'Student/student-index.html' %}
+{% block body %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #c3cfe2 0%, #f5e3d3 100%);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        min-height: 100vh;
+        padding: 2rem;
+    }
+
+    .dashboard-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+        width: 80px;
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        height: fit-content;
+    }
+
+    .sidebar-item {
+        width: 100%;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: #999;
+        font-size: 1.3rem;
+        position: relative;
+    }
+
+    .sidebar-item:hover {
+        color: #4285f4;
+    }
+
+    .sidebar-item.active {
+        color: #4285f4;
+    }
+
+    .sidebar-item.active::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        width: 4px;
+        height: 30px;
+        background: #4285f4;
+        border-radius: 10px 0 0 10px;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Gradient Header Banner */
+    .gradient-banner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 180px;
+        background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #ffeaa7 100%);
+        border-radius: 20px 20px 0 0;
+    }
+
+    /* Header Section */
+    .header-section {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 2rem;
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 3rem;
+    }
+
+    .welcome-text {
+        color: #2d3436;
+    }
+
+    .welcome-text h1 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .welcome-text .date {
+        font-size: 0.9rem;
+        color: #636e72;
+    }
+
+    .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .search-box {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid #e0e0e0;
+        border-radius: 50px;
+        padding: 0.6rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    .notification-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.1rem;
+    }
+
+    .user-avatar-top {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        object-fit: cover;
+        cursor: pointer;
+    }
+
+    /* Alert Messages */
+    .alert-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-message {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        color: #856404;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+        position: relative;
+        font-size: 0.9rem;
+    }
+
+    .alert-message .btn-close {
+        position: absolute;
+        right: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: 0.6;
+    }
+
+    /* Profile Section */
+    .profile-section {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        margin-top: -80px;
+        position: relative;
+        z-index: 3;
+    }
+
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .profile-info {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-details h2 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #2d3436;
+        margin-bottom: 0.25rem;
+    }
+
+    .profile-details .email {
+        font-size: 0.9rem;
+        color: #636e72;
+    }
+
+    .edit-button {
+        background: #4285f4;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 0.7rem 2rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .edit-button:hover {
+        background: #3367d6;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+        color: white;
+    }
+
+    /* Form Grid */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #2d3436;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+        background: #f5f6fa;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 0.875rem 1rem;
+        font-size: 0.95rem;
+        color: #2d3436;
+        transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #4285f4;
+        background: white;
+    }
+
+    .form-input::placeholder {
+        color: #b2bec3;
+    }
+
+    /* Email Section */
+    .email-section {
+        margin-top: 2rem;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2d3436;
+        margin-bottom: 1rem;
+    }
+
+    .email-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: #f5f6fa;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .email-icon {
+        width: 40px;
+        height: 40px;
+        background: #d6e4ff;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4285f4;
+        font-size: 1.2rem;
+    }
+
+    .email-details {
+        flex: 1;
+    }
+
+    .email-address {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #2d3436;
+        margin-bottom: 0.15rem;
+    }
+
+    .email-time {
+        font-size: 0.8rem;
+        color: #999;
+    }
+
+    .add-email-link {
+        color: #4285f4;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 0.5rem;
+    }
+
+    .add-email-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+        .dashboard-container {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            flex-direction: row;
+            padding: 1rem;
+            justify-content: space-around;
+        }
+
+        .sidebar-item.active::after {
+            bottom: 0;
+            top: auto;
+            right: auto;
+            width: 30px;
+            height: 4px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .top-bar {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .top-actions {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
+</style>
+
+<div class="dashboard-container">
+
+    <!-- Left Sidebar -->
+{#    <div class="sidebar">#}
+{#        <div class="sidebar-item active">📊</div>#}
+{#        <div class="sidebar-item">🕐</div>#}
+{#        <div class="sidebar-item">👥</div>#}
+{#        <div class="sidebar-item">💬</div>#}
+{#        <div class="sidebar-item">⚙️</div>#}
+{#    </div>#}
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Gradient Banner -->
+{#        <div class="gradient-banner"></div>#}
+{##}
+{#        <!-- Header Section -->#}
+{#        <div class="header-section">#}
+{#            <div class="top-bar">#}
+{#                <div class="welcome-text">#}
+{#                    <h1>Welcome, {{ data.name|default:"Student" }}</h1>#}
+{#                    <div class="date">{% now "D, d F Y" %}</div>#}
+{#                </div>#}
+{#                <div class="top-actions">#}
+{#                    <div class="search-box">#}
+{#                        <span>🔍</span>#}
+{#                        <span>Search</span>#}
+{#                    </div>#}
+{#                    <div class="notification-icon">🔔</div>#}
+{#                    <img src="{{ data.photo }}" alt="User" class="user-avatar-top">#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+
+        <!-- Alert Messages -->
+        {% if messages %}
+            <div class="alert-section">
+                {% for message in messages %}
+                    <div class="alert-message">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">×</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+
+            <div class="profile-header">
+                <div class="profile-info">
+                    <img src="{{ data.photo }}" alt="Profile" class="profile-avatar">
+                    <div class="profile-details">
+                        <h2>{{ data.name|default:"Student Name" }}</h2>
+                        <div class="email">{{ data.email|default:"student@email.com" }}</div>
+                    </div>
+                </div>
+                <a href="/myapp/edit_profile_get/#a" class="edit-button">Edit</a>
+            </div>
+
+            <!-- Form Grid -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" value="{{ data.name|default:'' }}" placeholder="Your First Name" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Registration Number</label>
+                    <input type="text" class="form-input" value="{{ data.registerationnumber|default:'' }}" placeholder="Your Registration Number" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gender</label>
+                    <input type="text" class="form-input" value="{{ data.gender|default:'' }}" placeholder="Your Gender" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Course</label>
+                    <input type="text" class="form-input" value="{{ data.course|default:'' }}" placeholder="Your Course" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="text" class="form-input" value="{{ data.Dob }}" placeholder="Date of Birth" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" class="form-input" value="{{ data.phnum|default:'' }}" placeholder="Phone Number" readonly>
+                </div>
+            </div>
+
+            <!-- Email Section -->
+            <div class="email-section">
+                <h3 class="section-title">My email Address</h3>
+
+                <div class="email-item">
+                    <div class="email-icon">✉️</div>
+                    <div class="email-details">
+                        <div class="email-address">{{ data.email|default:"student@email.com" }}</div>
+                        <div class="email-time">Primary email</div>
+                    </div>
+                </div>
+
+                <a href="#" class="add-email-link">+Add Email Address</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
